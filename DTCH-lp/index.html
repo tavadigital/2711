@@ -254,6 +254,15 @@ p:last-child{margin-bottom:0;}
       <div class="nama-btn" id="pilihLo"></div>
     </section>
 
+    <!-- 8 loading buka file (setelah file dipilih) -->
+    <section class="s" data-s="8">
+      <div class="load">
+        <div class="spin" aria-hidden="true"></div>
+        <p id="bukaTeks">Lagi buka file chat lo...</p>
+        <div class="bar"><i id="bukaBar" style="width:4%"></i></div>
+      </div>
+    </section>
+
     <!-- 6 loading -->
     <section class="s" data-s="6">
       <div class="load">
@@ -329,9 +338,10 @@ p:last-child{margin-bottom:0;}
     var s = app.querySelectorAll('.s');
     for(var i=0;i<s.length;i++) s[i].classList.toggle('on', s[i].getAttribute('data-s')===String(n));
     $('prog').classList.toggle('on', n>0);
-    $('pLangkah').textContent = n>=7 ? 'Selesai' : 'Langkah '+Math.min(n,6)+' dari 6';
-    $('pLabel').textContent = LABEL[n]||'';
-    $('pBar').style.width = Math.round(Math.min(n,7)/7*100)+'%';
+    var k = n===8 ? 3 : n;
+    $('pLangkah').textContent = k===7 ? 'Selesai' : 'Langkah '+Math.min(k,6)+' dari 6';
+    $('pLabel').textContent = n===8 ? 'Lagi dibuka' : (LABEL[n]||'');
+    $('pBar').style.width = Math.round((n===8?3.5:Math.min(n,7))/7*100)+'%';
     window.scrollTo(0,0);
   }
   function titik(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
@@ -403,7 +413,15 @@ p:last-child{margin-bottom:0;}
   }
   function baca(buf){
     $('galat').classList.remove('on');
-    function pakai(r){st.berkas=r;bukaBerkas();}
+    /* Loading gimik buka file (±4,5 detik), jalan bareng pembacaan file. Berkas dibuka setelah dua-duanya selesai. */
+    tampil(8);
+    var hasilBaca=null, waktuHabis=false;
+    var teks=['Lagi buka file chat lo...','Ngecek format export WhatsApp...','Ngumpulin semua pesan...'], ti=0, bt=$('bukaTeks'), bb=$('bukaBar');
+    bt.textContent=teks[0]; bb.style.transition='none'; bb.style.width='4%';
+    setTimeout(function(){bb.style.transition='width 4.4s linear'; bb.style.width='100%';},40);
+    var iv=setInterval(function(){ti++; if(ti<teks.length) bt.textContent=teks[ti];},1500);
+    setTimeout(function(){clearInterval(iv); waktuHabis=true; if(hasilBaca){st.berkas=hasilBaca;bukaBerkas();}},4500);
+    function pakai(r){hasilBaca=r; if(waktuHabis){st.berkas=r;bukaBerkas();}}
     var jalan;
     try{jalan=window.DTCHDemo.baca(buf);}catch(e){pakai(berkasPalsu(buf));return;}
     jalan.then(function(r){pakai(r&&r.ok?r:berkasPalsu(buf));}, function(){pakai(berkasPalsu(buf));});
@@ -447,14 +465,27 @@ p:last-child{margin-bottom:0;}
     tampil(5);
   });
 
+  /* Durasi loading hasil: acak 10-18 detik per pengunjung (Rewin, 29 Nov 2026).
+     Halaman statis tidak bisa baca IP, jadi angka acaknya disimpan di browser pengunjung:
+     orang yang sama dapat durasi yang sama, tiap orang beda. */
+  function durasiHitung(){
+    var k='dtch_lp_durasi', d=0;
+    try{d=Number(localStorage.getItem(k))||0;}catch(e){}
+    if(d<10000||d>18000){
+      d=10000+Math.floor(Math.random()*8001);
+      try{localStorage.setItem(k,String(d));}catch(e){}
+    }
+    return d;
+  }
   function mulaiLoading(lo){
     tampil(6);
+    var dur=durasiHitung();
     var teks=['Lagi baca '+titik(st.berkas.n)+' pesan kalian...','Ngitung siapa yang lebih sering chat duluan...','Nyari kapan aja chat kalian tiba-tiba berhenti...','Ngumpulin "gapapa", "terserah", dan kode-kode lainnya...','Nyusun berkas kasus lo...'];
     var i=0, lt=$('loadTeks'), lb=$('loadBar');
-    lt.textContent=teks[0]; lb.style.width='4%';
-    setTimeout(function(){lb.style.width='100%';},50);
-    var iv=setInterval(function(){i++; if(i<teks.length) lt.textContent=teks[i];},1450);
-    setTimeout(function(){clearInterval(iv); tampilHasil(lo);},7300);
+    lt.textContent=teks[0]; lb.style.transition='none'; lb.style.width='4%';
+    setTimeout(function(){lb.style.transition='width '+(dur/1000)+'s linear'; lb.style.width='100%';},50);
+    var iv=setInterval(function(){i++; if(i<teks.length) lt.textContent=teks[i];},Math.round(dur/teks.length));
+    setTimeout(function(){clearInterval(iv); tampilHasil(lo);},dur+300);
   }
 
   function tampilHasil(lo){
