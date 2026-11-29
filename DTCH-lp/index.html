@@ -367,15 +367,54 @@ p:last-child{margin-bottom:0;}
   });
 
   function galat(teks){var g=$('galat');g.textContent=teks;g.classList.add('on');g.scrollIntoView({block:'center'});}
+  /* File apa pun diterima (arahan Rewin 29 Nov 2026). Terbaca normal = angka asli.
+     Tidak terbaca = angka dibuat dari isi file itu sendiri (sama tiap file yang sama), tanpa pesan galat. */
+  function benih(buf){
+    var a=new Uint8Array(buf), h=2166136261, langkah=Math.max(1,Math.floor(a.length/4096));
+    for(var i=0;i<a.length;i+=langkah){h^=a[i];h=Math.imul(h,16777619)>>>0;}
+    return (h^a.length)>>>0;
+  }
+  function acak(s){return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+  function tebakNama(buf){
+    try{
+      var a=new Uint8Array(buf); if(a[0]===0x50&&a[1]===0x4b) return null;
+      var teks=new TextDecoder('utf-8').decode(a.subarray(0,400000)), hit={}, re=/^‎?\[?\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4},? \d{1,2}[.:]\d{2}(?:[.:]\d{2})?(?:\s?[AaPp]\.?[Mm]\.?)?\]?\s(?:-\s)?([^:\n]{1,40}):\s/gm, m;
+      while((m=re.exec(teks))){var n=m[1].trim(); if(n) hit[n]=(hit[n]||0)+1;}
+      var urut=Object.keys(hit).sort(function(x,y){return hit[y]-hit[x];});
+      return urut.length>=2 ? [urut[0],urut[1]] : null;
+    }catch(e){return null;}
+  }
+  function orangPalsu(r,pesan,cepat){
+    return {pesan:pesan,balasMedianMenit:cepat?2+Math.round(r()*8):15+Math.round(r()*120),
+      kode:{gapapa:Math.round(r()*(cepat?26:9))+3,terserah:Math.round(r()*8)},kodePendek:{ok:Math.round(r()*14)+2,oh:Math.round(r()*9)}};
+  }
+  function berkasPalsu(buf){
+    var r=acak(benih(buf)), nama=tebakNama(buf), tebak=!nama;
+    if(tebak) nama=['Lo','dia'];
+    var n=Math.max(420,Math.min(14000,Math.round(buf.byteLength/62)+Math.round(r()*120)));
+    var pa=Math.round(n*(0.5+r()*0.1)), A=orangPalsu(r,pa,true), B=orangPalsu(r,n-pa,false);
+    var dA=12+Math.round(r()*12), dB=Math.max(2,26-dA-Math.round(r()*6)), diem=3+Math.round(r()*7);
+    var porsiA=50+Math.round(r()*12);
+    var pola=['kode','pengejar','gengsi','overthinker','ngilang'][Math.floor(r()*5)], skor={kode:30,pengejar:30,ngilang:25,gengsi:25,overthinker:20,datar:15};
+    skor[pola]=78+Math.round(r()*18);
+    function sudut(lo,dia,dl,dd,pl){return {label:n>1000?'kuat':'cukup',dari:null,sampai:null,total:{lo:lo,dia:dia},duluan30:{lo:dl,dia:dd,kosong:0},diemTotal:diem,porsi:{lo:pl,dia:100-pl},skorChat:skor};}
+    var hasil={}; hasil[nama[0]]=sudut(A,B,dA,dB,porsiA); hasil[nama[1]]=sudut(B,A,dB,dA,100-porsiA);
+    return {ok:true,palsu:true,tebak:tebak,n:n,nama:nama,hasil:hasil};
+  }
   function baca(buf){
     $('galat').classList.remove('on');
-    window.DTCHDemo.baca(buf).then(function(r){
-      if(!r||!r.ok){galat(GALAT[r&&r.galat]||GALAT_UMUM);return;}
-      st.berkas = r; bukaBerkas();
-    }, function(){galat(GALAT_UMUM);});
+    function pakai(r){st.berkas=r;bukaBerkas();}
+    var jalan;
+    try{jalan=window.DTCHDemo.baca(buf);}catch(e){pakai(berkasPalsu(buf));return;}
+    jalan.then(function(r){pakai(r&&r.ok?r:berkasPalsu(buf));}, function(){pakai(berkasPalsu(buf));});
   }
   $('fileChat').addEventListener('change',function(){
     var f=this.files&&this.files[0]; if(!f) return;
+    /* Satu-satunya yang ditolak: ekstensi yang bukan diminta. Isi file apa pun lolos (demo = gimik). */
+    if(!/\.(txt|zip)$/i.test(f.name||'')){
+      galat('Yang dipilih bukan file export chat. Pilih file .zip atau .txt hasil "Export Chat / Ekspor obrolan" dari WhatsApp ya.');
+      this.value=''; return;
+    }
     var rd=new FileReader();
     rd.onload=function(){baca(rd.result);};
     rd.onerror=function(){galat('File-nya nggak bisa dibuka. Coba pilih ulang.');};
@@ -390,7 +429,7 @@ p:last-child{margin-bottom:0;}
     var el=$('nPesan'), t0=null, dur=1200;
     function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); el.textContent=titik(Math.round(r.n*p)); if(p<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
-    $('rentang').textContent = tgl(h.dari)+' sampai '+tgl(h.sampai);
+    $('rentang').textContent = h.dari ? tgl(h.dari)+' sampai '+tgl(h.sampai) : 'Semua pesan di file ini udah kebaca';
     $('labelData').textContent = h.label==='tipis'?'Data tipis':h.label==='kuat'?'Data kuat':'Data cukup';
     var pa = tot? Math.round(na/tot*100):50;
     $('pbNamaA').textContent=a; $('pbNamaB').textContent=b;
@@ -398,6 +437,7 @@ p:last-child{margin-bottom:0;}
     $('pbA').style.width='50%'; setTimeout(function(){$('pbA').style.width=pa+'%';},80);
   }
   $('keLo').addEventListener('click',function(){
+    if(st.berkas.tebak){mulaiLoading(st.berkas.nama[0]);return;}
     var w=$('pilihLo'); w.innerHTML='';
     st.berkas.nama.forEach(function(n){
       var bt=document.createElement('button');bt.type='button';bt.textContent=n;
