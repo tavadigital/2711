@@ -109,6 +109,12 @@ p:last-child{margin-bottom:0;}
 .nama-btn button{font:inherit;font-weight:700;font-size:18px;color:var(--pri);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .nama-btn button:hover,.nama-btn button:focus-visible{border-color:var(--sinyal);outline:none;}
 
+.ok-besar{margin:18px 0 14px;}
+.cek-list{list-style:none;padding:0;margin:22px 0 0;}
+.cek-list li{position:relative;padding:12px 14px 12px 44px;margin-bottom:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--pri);font-size:16px;opacity:.25;transition:opacity .35s ease;}
+.cek-list li::before{content:"✓";position:absolute;left:16px;top:11px;font-weight:800;color:var(--sinyal-deep);}
+.cek-list li.on{opacity:1;}
+
 /* loading */
 .load{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 0;}
 .spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line-soft);border-top-color:var(--sinyal);margin:0 auto 22px;animation:putar 1s linear infinite;}
@@ -234,16 +240,14 @@ p:last-child{margin-bottom:0;}
     <!-- 4 berkas -->
     <section class="s" data-s="4">
       <h2>Berkas kebuka.</h2>
-      <div class="angka-besar" id="nPesan">0</div>
-      <p style="font-weight:800;color:var(--pri);margin:0;">pesan ketemu</p>
-      <p class="sub" id="rentang" style="margin:6px 0 0;"></p>
-      <span class="chip" id="labelData"></span>
-      <div class="porsi">
-        <p style="font-weight:800;color:var(--pri);margin:0 0 12px;font-size:18px;">Siapa yang paling banyak ngomong?</p>
-        <div class="row"><span id="pbNamaA"></span><span id="pbNamaB"></span></div>
-        <div class="track"><div class="a" id="pbA"></div><div class="b"></div></div>
-        <div class="row" style="margin-top:6px;font-weight:600;color:var(--muted);font-size:14px;"><span id="pbIsiA"></span><span id="pbIsiB"></span></div>
-      </div>
+      <div class="ok-besar" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#FF4F8B"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#2A0A18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p style="font-weight:800;color:var(--pri);font-size:19px;margin:0;">Chat lo udah kebaca.</p>
+      <p class="sub" style="margin:6px 0 0;">Dari pesan pertama sampai terakhir di file ini.</p>
+      <ul class="cek-list" id="cekList">
+        <li>Pesan dari dua orang udah kepisah</li>
+        <li>Tanggal dan jam tiap pesan kebaca</li>
+        <li>Siap dibongkar</li>
+      </ul>
       <div class="dorong"><button type="button" class="btn" id="keLo">Lanjut</button></div>
     </section>
 
@@ -294,7 +298,6 @@ p:last-child{margin-bottom:0;}
       </div>
       <div class="dorong">
         <a class="btn" href="checkout.html">Mulai Latihan Pola Gue →</a>
-        <button type="button" class="ulang" id="ulangDemo">Bongkar chat lain</button>
       </div>
     </section>
 
@@ -441,18 +444,10 @@ p:last-child{margin-bottom:0;}
   });
 
   function bukaBerkas(){
-    var r=st.berkas, a=r.nama[0], b=r.nama[1], h=r.hasil[a];
-    var na=h.total.lo.pesan, nb=h.total.dia.pesan, tot=na+nb;
+    /* Layar konfirmasi tanpa angka pasti (Rewin, 29 Nov 2026): cukup bilang file aman kebaca. */
     tampil(4);
-    var el=$('nPesan'), t0=null, dur=1200;
-    function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); el.textContent=titik(Math.round(r.n*p)); if(p<1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
-    $('rentang').textContent = h.dari ? tgl(h.dari)+' sampai '+tgl(h.sampai) : 'Semua pesan di file ini udah kebaca';
-    $('labelData').textContent = h.label==='tipis'?'Data tipis':h.label==='kuat'?'Data kuat':'Data cukup';
-    var pa = tot? Math.round(na/tot*100):50;
-    $('pbNamaA').textContent=a; $('pbNamaB').textContent=b;
-    $('pbIsiA').textContent=pa+'% · '+titik(na)+' pesan'; $('pbIsiB').textContent=(100-pa)+'% · '+titik(nb)+' pesan';
-    $('pbA').style.width='50%'; setTimeout(function(){$('pbA').style.width=pa+'%';},80);
+    var li=$('cekList').querySelectorAll('li');
+    for(var i=0;i<li.length;i++){li[i].classList.remove('on');(function(el,t){setTimeout(function(){el.classList.add('on');},t);})(li[i],350+i*500);}
   }
   $('keLo').addEventListener('click',function(){
     if(st.berkas.tebak){mulaiLoading(st.berkas.nama[0]);return;}
@@ -538,7 +533,6 @@ p:last-child{margin-bottom:0;}
     $('hJembatan2').textContent='Tapi tau polanya aja nggak cukup. Pola '+namaPola+' lo bakal kebawa ke hubungan mana pun kalau nggak dilatih. Di dalam app ada Program Latihan 21 Hari, 10 menit sehari: latihan ganti kode jadi kalimat jujur, latihan nahan overthinking, latihan mecahin diem tanpa gengsi. Habis itu lo export ulang chatnya, dan liat sendiri angkanya berubah atau nggak.';
     tampil(7);
   }
-  $('ulangDemo').addEventListener('click',function(){st.berkas=null;tampil(1);});
 })();
 </script>
 </body>
