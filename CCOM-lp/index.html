@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22262E">
+<title>Cek Wibawa · Confident Communicator</title>
+<meta name="description" content="Cek 3 menit: cari tahu kenapa omonganmu jarang didengar, di kantor maupun di rumah.">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gr:#22262E;--gr2:#2C313A;--gr3:#15181D;--lm:#B8E04A;--lm2:#A8D23A;--lmt:#46600C;--lmsoft:#EEF6D6;--bg:#F4F3EF;--card:#FFFFFF;--line:#DCDAD2;--ink:#22262E;--mut:#5B6270;--head:'Archivo','Plus Jakarta Sans',system-ui,sans-serif;--text:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+@media(min-width:768px){body{background:var(--gr)}}
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+@media(min-width:768px){.app{max-width:460px;margin:28px auto;min-height:calc(100vh - 56px);border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}}
+.top{display:flex;align-items:center;gap:10px;padding:14px 18px 10px;background:var(--bg)}
+.top .mk{width:30px;height:30px;flex:0 0 30px}
+.top .nm{font-family:var(--head);font-weight:800;font-size:15px;line-height:1.05;color:var(--gr)}
+.top .nm span{display:block;font-weight:700;color:var(--mut);font-size:13px}
+.top .bk{margin-left:auto;background:none;border:0;font:inherit;font-weight:700;font-size:14px;color:var(--mut);padding:8px 4px;cursor:pointer}
+.top .bk[hidden]{display:none}
+.prog{padding:0 18px 4px}
+.prog .lbl{font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.prog .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--lmt);border-radius:6px;transition:width .35s}
+.prog[hidden]{display:none}
+.isi{flex:1;padding:14px 18px 28px;display:flex;flex-direction:column}
+.layar{animation:muncul .35s ease both}
+@keyframes muncul{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eb{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lmt);margin:6px 0 8px}
+h1,h2,h3{font-family:var(--head);color:var(--gr);margin:0;letter-spacing:-.02em}
+h1{font-size:31px;line-height:1.1;font-weight:800}
+h2{font-size:24px;line-height:1.18;font-weight:800}
+h3{font-size:17px;font-weight:800;line-height:1.25}
+p{margin:0 0 12px}
+.lead{color:var(--mut);font-size:16.5px;margin:12px 0 18px}
+.q{font-size:22px;line-height:1.25;margin:10px 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+.ops{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.op:hover{border-color:var(--gr)}
+.op.on{border-color:var(--gr);background:var(--lmsoft)}
+.op .cb{width:22px;height:22px;flex:0 0 22px;border:2px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.op.on .cb{background:var(--gr);border-color:var(--gr)}
+.op .cb svg{width:14px;height:14px;opacity:0}
+.op.on .cb svg{opacity:1}
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.gen .op{flex-direction:column;justify-content:center;text-align:center;padding:18px 10px 16px;gap:8px}
+.gen svg{width:58px;height:58px}
+.skala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.skala .op{justify-content:center;padding:16px 0;font-family:var(--head);font-size:20px;font-weight:800}
+.skala-lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:600;margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--lm);color:#1D2410;border:0;border-radius:14px;padding:16px 20px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 3px 0 #7FA02A;text-decoration:none;margin-top:18px}
+.btn:hover{background:var(--lm2)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.gelap{background:var(--gr);color:#fff;box-shadow:0 3px 0 var(--gr3)}
+.kecil{font-size:13.5px;color:var(--mut);text-align:center;margin-top:12px}
+.sela{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:10px}
+.sela .ico{width:46px;height:46px;border-radius:14px;background:var(--lmsoft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.sela .ico svg{width:26px;height:26px}
+.sela h2{margin-bottom:10px}
+.sela p{color:var(--mut);font-size:16.5px}
+.lapis3{display:flex;flex-direction:column;gap:8px;margin:16px 0 4px}
+.lapis3 div{border-radius:12px;padding:12px 14px;font-family:var(--head);font-weight:800;font-size:16px}
+.lapis3 .l1{background:var(--gr);color:#fff}.lapis3 .l2{background:var(--gr2);color:var(--lm)}.lapis3 .l3{background:var(--lmsoft);color:var(--lmt)}
+.lapis3 span{display:block;font-family:var(--text);font-weight:500;font-size:13.5px;opacity:.85}
+/* loading */
+.load h2{margin:8px 0 18px}
+.row{margin-bottom:16px}
+.row .t{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:7px;display:flex;justify-content:space-between;gap:10px}
+.row .t b{font-family:var(--head);color:var(--lmt)}
+.row .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.row .bar i{display:block;height:100%;width:0;background:var(--gr);border-radius:8px}
+.row.redup{opacity:.4}
+.tanya{background:var(--card);border:2px solid var(--gr);border-radius:16px;padding:16px;margin:6px 0 16px;animation:muncul .3s ease both}
+.tanya p{font-weight:700;color:var(--ink);margin-bottom:12px}
+.tanya .dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tanya .op{justify-content:center;padding:12px}
+.penguat{font-size:14px;color:var(--mut);text-align:center;margin-top:auto;padding-top:14px}
+.siap{text-align:center;margin-top:8px}
+.siap .ok{width:56px;height:56px;border-radius:50%;background:var(--lm);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+/* hasil */
+.hasil .judul{font-size:28px;line-height:1.15;margin:4px 0 14px}
+.hasil .judul em{font-style:normal;background:var(--lm);padding:0 6px;border-radius:6px}
+.kotak{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.kotak h3{margin-bottom:8px}
+.kotak p{color:var(--mut);font-size:15.5px}
+.kotak.gelap{background:var(--gr);border-color:var(--gr)}
+.kotak.gelap h3{color:var(--lm)}.kotak.gelap p,.kotak.gelap li{color:#E6E7EA}
+.fokus{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.fokus li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;font-weight:600}
+.fokus li b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--lm);color:#1D2410;font-family:var(--head);display:flex;align-items:center;justify-content:center;font-size:14px}
+.peta{list-style:none;padding:0;margin:0}
+.peta li{display:flex;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
+.peta li:first-child{border-top:0}
+.peta li span{flex:0 0 74px;font-weight:800;color:var(--lm);font-family:var(--head)}
+.peta li.fk{color:#fff;font-weight:700}
+.peta li.fk::after{content:"fokusmu";margin-left:auto;font-size:11.5px;font-weight:800;background:var(--lm);color:#1D2410;border-radius:20px;padding:2px 8px;height:fit-content}
+.tambah{list-style:none;padding:0;margin:0}
+.tambah li{position:relative;padding:6px 0 6px 26px;font-size:15px;color:var(--ink)}
+.tambah li::before{content:"✓";position:absolute;left:2px;top:6px;font-weight:800;color:var(--lmt)}
+.tabel{width:100%;border-collapse:collapse;font-size:14px}
+.tabel th{text-align:left;font-family:var(--head);font-size:13px;color:var(--mut);padding:0 8px 8px 0}
+.tabel td{border-top:1px solid var(--line);padding:9px 8px 9px 0;vertical-align:top}
+.tabel td:last-child{font-weight:700;color:var(--lmt)}
+.tutup{font-family:var(--head);font-weight:800;font-size:20px;line-height:1.3;color:var(--gr);margin:18px 0 10px;text-align:center}
+.jembatan{color:var(--mut);font-size:15.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top">
+    <svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#22262E"/><rect x="11" y="25" width="6" height="14" rx="3" fill="#fff"/><rect x="20" y="19" width="6" height="26" rx="3" fill="#fff"/><rect x="29" y="23" width="6" height="18" rx="3" fill="#fff"/><rect x="38" y="17" width="6" height="30" rx="3" fill="#fff"/><rect x="47" y="13" width="6" height="38" rx="3" fill="#B8E04A"/></svg>
+    <div class="nm">Confident<span>Communicator</span></div>
+    <button class="bk" id="kembali" type="button" hidden>← Kembali</button>
+  </div>
+  <div class="prog" id="prog" hidden><div class="lbl" id="progLbl"></div><div class="bar"><i id="progBar"></i></div></div>
+  <main class="isi" id="isi"></main>
+</div>
+<script>
+(function () {
+  var CENTANG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var IKON = {
+    cek: '<svg viewBox="0 0 24 24" fill="none" stroke="#46600C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="#46600C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+    kutip: '<svg viewBox="0 0 24 24" fill="none" stroke="#46600C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4c0 3-2 5-4 6M14 7h4v4c0 3-2 5-4 6"/></svg>',
+    lapis: '<svg viewBox="0 0 24 24" fill="none" stroke="#46600C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg>'
+  };
+  var LAKI = '<svg viewBox="0 0 64 64" fill="none" stroke="#22262E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="10"/><path d="M23 15c3-5 15-6 18 1"/><path d="M14 58c0-12 8-20 18-20s18 8 18 20"/><path d="M28 39l4 7 4-7"/></svg>';
+  var PEREMPUAN = '<svg viewBox="0 0 64 64" fill="none" stroke="#22262E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="21" r="10"/><path d="M21 24c-2-12 6-17 11-17s13 5 11 17"/><path d="M22 24c0 8-2 11-4 13M42 24c0 8 2 11 4 13"/><path d="M14 58c0-12 8-20 18-20s18 8 18 20"/></svg>';
+
+  // ---------- Bahan quiz: framework CCOM bagian 9 ----------
+  var ALUR = [
+    { id: 'q1', t: 'gender', q: 'Pilih dulu:', o: [['l', 'Laki-laki'], ['p', 'Perempuan']] },
+    { id: 'q2', t: 'satu', q: 'Berapa usiamu?', o: [['a', '18 sampai 24'], ['b', '25 sampai 34'], ['c', '35 sampai 44'], ['d', '45 sampai 54'], ['e', '55 ke atas']] },
+    { id: 'q3', t: 'satu', q: 'Sekarang kamu kerja sebagai apa?', o: [['staf', 'Karyawan staf'], ['kepala', 'Kepala tim atau supervisor'], ['pns', 'PNS atau honorer'], ['usaha', 'Usaha sendiri'], ['cari', 'Lagi cari kerja']] },
+    { id: 'q4', t: 'satu', q: 'Sudah berapa lama di posisi yang hampir sama?', o: [['a', 'Belum 2 tahun'], ['b', '2 sampai 5 tahun'], ['c', '5 sampai 10 tahun'], ['d', 'Lebih dari 10 tahun']] },
+    { id: 's1', t: 'sela', ikon: 'cek', h: 'Kamu di tempat yang tepat.', p: 'Banyak orang yang kerjanya paling beres justru paling jarang didengar. Bukan karena isinya salah, tapi karena cara ngomongnya kalah duluan.' },
+    { id: 'q5', t: 'multi', q: 'Mau lebih jago di mana?', hint: 'Pilih semua yang cocok.', o: [['rapat', 'Ngomong di rapat tanpa dipotong'], ['atasan', 'Didengar atasan'], ['tegas', 'Tegas tanpa harus marah'], ['tolak', 'Nggak gampang ngiyain semua permintaan'], ['gaji', 'Ngomongin naik gaji atau jabatan'], ['keluarga', 'Dihargai di keluarga dan lingkungan'], ['pasangan', 'Bela pasangan atau keluarga dengan tenang'], ['baru', 'Ngobrol santai sama orang baru']] },
+    { id: 'q6', t: 'satu', q: 'Kalau jujur, cara ngomongmu sekarang gimana?', o: [['pede', 'Udah cukup pede'], ['bisa', 'Bisa lebih baik'], ['kalah', 'Sering kalah ngomong']] },
+    { id: 's2', t: 'sela', ikon: 'bulb', cabang: function (j) {
+      return j.q6 === 'pede'
+        ? ['Bagus.', 'Orang yang udah lumayan pede biasanya paling cepat naik kelas, asal tahu kebocoran kecilnya di mana.']
+        : ['Kabar baiknya: ini bisa dilatih.', 'Percaya diri waktu ngomong bukan bawaan lahir. Itu kebiasaan badan, suara, dan kalimat. Kebiasaan bisa diganti.'];
+    } },
+    { id: 'q7', t: 'satu', q: 'Kamu orangnya lebih...?', o: [['diam', 'Pendiam'], ['rame', 'Rame'], ['tergantung', 'Tergantung tempat']] },
+    { id: 's3', t: 'sela', ikon: 'cek', cabang: function (j) {
+      if (j.q7 === 'diam') return ['Orang pendiam sering jadi pendengar paling baik.', 'Kamu mikir dulu sebelum ngomong, dan itu modal. Tinggal latih cara mengeluarkannya.'];
+      if (j.q7 === 'rame') return ['Kamu nggak kekurangan omongan.', 'Yang perlu diasah: kapan berhenti, biar tiap kalimatmu ada bobotnya.'];
+      return ['Kamu bisa baca suasana.', 'Itu jarang. Tinggal bikin dirimu tetap didengar di tempat yang bikin kamu ciut.'];
+    } },
+    { id: 'q8', t: 'skala', q: 'Seberapa sering "eh", "anu", atau "apa ya" keluar waktu ngomong hal penting?' },
+    { id: 'q9', t: 'skala', q: 'Seberapa sering ini kejadian: "Jawaban yang pas baru kepikiran waktu udah di jalan pulang."' },
+    { id: 'q10', t: 'multi', q: 'Kalimat mana yang sering kamu pakai?', hint: 'Pilih semua yang cocok.', o: [['maaf', '"Maaf, Pak, ganggu sebentar..."'], ['mungkin', '"Mungkin ini salah, tapi..."'], ['cuma', '"Cuma usul aja sih..."'], ['iya', '"Iya, nggak apa-apa." padahal nggak mau'], ['muter', 'Cerita panjang dulu baru ke intinya'], ['inti', 'Nggak ada, aku langsung ke inti']], sendiri: 'inti' },
+    { id: 's4', t: 'sela', ikon: 'kutip', h: 'Kata kecil, efek besar.', p: '"Maaf", "cuma usul", "mungkin salah" bikin kamu kedengeran ragu, padahal kamu benar. Orang yang suka motong biasanya nangkep tanda ini duluan.' },
+    { id: 'q11', t: 'multi', q: 'Pernah ngalamin ini di kantor?', hint: 'Pilih semua yang cocok.', o: [['potong', 'Omonganku dipotong'], ['ambil', 'Ideku diulang orang lain, terus dia yang dipuji'], ['cuek', 'Pendapatku dicuekin sampai orang lain ngomong hal yang sama'], ['langkah', 'Dilangkahi junior waktu promosi'], ['belumSiap', 'Dibilang "kerjaanmu bagus, tapi belum siap mimpin"'], ['belum', 'Belum pernah']], sendiri: 'belum' },
+    { id: 'q12', t: 'satu', q: 'Habis kamu ngomong di rapat, biasanya yang terjadi...?', o: [['angguk', 'Diangguk, terus lanjut topik lain'], ['ulang', 'Orang lain ngulang lebih keras, versi dia yang dipakai'], ['nanti', '"Nanti kita bahas lagi", terus hilang'], ['dua', 'Baru didengar setelah aku ulang dua kali'], ['serius', 'Langsung ditanggapi serius']] },
+    { id: 'q13', t: 'satu', q: 'Pernah dijanjiin naik gaji atau jabatan yang nggak kunjung datang?', o: [['nunggu', 'Iya, masih nunggu'], ['males', 'Iya, sampai males nanya lagi'], ['berani', 'Belum pernah berani minta'], ['dapat', 'Nggak, aku dapet yang aku minta']] },
+    { id: 's5', t: 'sela', ikon: 'kutip', h: 'Kamu bukan satu-satunya.', p: 'Penulis rubrik karier pria di IDN Times menulis begini soal orang yang terlalu baik di kantor: "Kamu aman, tapi kamu tidak terlihat menonjol." Masalahnya jarang di kerjaan. Masalahnya di cara kamu terlihat dan terdengar.' },
+    { id: 'q14', t: 'satu', q: 'Di acara keluarga, arisan, atau kumpul teman, kamu biasanya...?', o: [['diam', 'Lebih banyak diam dan senyum'], ['dipotong', 'Ngomong, tapi sering dipotong atau jadi bahan becandaan'], ['biasa', 'Ikut ngobrol biasa aja'], ['didengar', 'Jadi yang paling didengar']] },
+    { id: 'q15', t: 'satu', q: 'Kalau ada orang yang keterlaluan, ke kamu atau ke orang yang kamu sayang, biasanya kamu...?', o: [['diamNyesel', 'Diam, terus nyesel belakangan'], ['kecil', 'Negur, tapi suaraku kecil dan nggak dianggap'], ['meledak', 'Malah meledak marah'], ['tenang', 'Bisa negur dengan tenang']] },
+    { id: 'q16', t: 'satu', q: 'Waktu dengar rekaman suaramu sendiri, reaksimu...?', o: [['biasa', 'Biasa aja'], ['penasaran', 'Penasaran'], ['hah', '"Hah, suaraku kayak gitu?"'], ['eh', 'Langsung sadar banyak "eh"-nya'], ['nggak', 'Nggak mau dengar']] },
+    { id: 'q17', t: 'satu', q: 'Waktu ngomong hal penting, matamu biasanya ke...?', o: [['mata', 'Mata lawan bicara'], ['meja', 'Meja atau HP'], ['pindah', 'Pindah-pindah'], ['nggak', 'Nggak pernah merhatiin']] },
+    { id: 's6', t: 'sela', ikon: 'lapis', h: 'Wibawa itu tiga lapis: Badan, Suara, Kalimat.', p: 'Orang nggak ngukur otot atau jabatanmu. Mereka nangkep cara kamu berdiri, cara suaramu selesai di ujung kalimat, dan kata pertama yang kamu ucapkan. Tiga-tiganya bisa dilatih, pelan-pelan.', lapis: true },
+    { id: 'q18', t: 'satu', q: 'Bayangin 6 minggu lagi. Kemenangan mana yang paling kerasa?', o: [['diam', 'Aku ngomong di rapat dan ruangan diam dengerin'], ['sebentar', 'Aku bilang "sebentar, saya selesaikan dulu" tanpa gemeter'], ['gaji', 'Aku ngomongin naik gaji atau jabatan dengan tenang'], ['bangga', 'Pasanganku bangga sama caraku ngomong'], ['negur', 'Aku negur orang yang keterlaluan tanpa ribut'], ['tidur', 'Aku nggak muter ulang omonganku sendiri sebelum tidur']] },
+    { id: 'q19', t: 'satu', q: 'Kapan paling enak latihan?', o: [['pagi', 'Pagi sebelum berangkat'], ['istirahat', 'Jam istirahat'], ['malam', 'Malam sebelum tidur'], ['kapan', 'Kapan aja ada waktu']] },
+    { id: 'q20', t: 'satu', q: 'Berapa menit sehari yang realistis buatmu?', o: [['5', '5 menit'], ['10', '10 menit'], ['15', '15 menit']] }
+  ];
+  var TOTAL_Q = ALUR.filter(function (s) { return s.t !== 'sela'; }).length;
+
+  var jawab = {};
+  var tanyaLoad = {};
+  var posisi = 0;
+  var riwayat = [];
+  var isi = document.getElementById('isi');
+  var tombolKembali = document.getElementById('kembali');
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function label(id, k) { var s = ALUR.filter(function (x) { return x.id === id; })[0]; var o = s.o.filter(function (x) { return x[0] === k; })[0]; return o ? o[1] : ''; }
+  function nomorQ(i) { var n = 0; for (var x = 0; x <= i; x++) if (ALUR[x].t !== 'sela') n++; return n; }
+
+  function setProg(i) {
+    var p = document.getElementById('prog');
+    if (i === null) { p.hidden = true; return; }
+    p.hidden = false;
+    var n = ALUR[i].t === 'sela' ? nomorQ(i) : nomorQ(i);
+    document.getElementById('progLbl').textContent = 'Langkah ' + n + ' dari ' + TOTAL_Q;
+    document.getElementById('progBar').style.width = Math.round((n / TOTAL_Q) * 100) + '%';
+  }
+
+  function render(html) { isi.innerHTML = '<div class="layar">' + html + '</div>'; window.scrollTo(0, 0); }
+
+  function maju() {
+    riwayat.push(posisi);
+    posisi++;
+    if (posisi >= ALUR.length) return loading();
+    tampil();
+  }
+
+  tombolKembali.addEventListener('click', function () {
+    if (!riwayat.length) return;
+    posisi = riwayat.pop();
+    tampil();
+  });
+
+  function tampil() {
+    var s = ALUR[posisi];
+    tombolKembali.hidden = posisi === 0;
+    setProg(posisi === 0 ? null : posisi);
+    if (s.t === 'gender') return layarPembuka(s);
+    if (s.t === 'sela') return layarSela(s);
+    if (s.t === 'skala') return layarSkala(s);
+    if (s.t === 'multi') return layarMulti(s);
+    return layarSatu(s);
+  }
+
+  function layarPembuka(s) {
+    render('<p class="eb">Cek Wibawa · 3 menit</p><h1>Kenapa omonganmu jarang didengar?</h1>' +
+      '<p class="lead">Cek 3 menit. Cari tahu apa yang bikin orang motong, ngeremehin, atau lupa sama omonganmu, di kantor maupun di rumah.</p>' +
+      '<p class="q" style="font-size:18px">' + esc(s.q) + '</p>' +
+      '<div class="gen"><button class="op" type="button" data-k="l">' + LAKI + 'Laki-laki</button><button class="op" type="button" data-k="p">' + PEREMPUAN + 'Perempuan</button></div>' +
+      '<p class="kecil">Tanpa daftar, tanpa email. Jawabanmu nggak dikirim ke mana pun.</p>');
+    pasangSatu(s);
+  }
+
+  function pasangSatu(s) {
+    isi.querySelectorAll('.op').forEach(function (b) {
+      if (jawab[s.id] === b.getAttribute('data-k')) b.classList.add('on');
+      b.addEventListener('click', function () {
+        jawab[s.id] = b.getAttribute('data-k');
+        isi.querySelectorAll('.op').forEach(function (x) { x.classList.toggle('on', x === b); });
+        setTimeout(maju, 260);
+      });
+    });
+  }
+
+  function layarSatu(s) {
+    render('<p class="q">' + esc(s.q) + '</p><div class="ops">' + s.o.map(function (o) {
+      return '<button class="op" type="button" data-k="' + o[0] + '">' + esc(o[1]) + '</button>';
+    }).join('') + '</div>');
+    pasangSatu(s);
+  }
+
+  function layarSkala(s) {
+    var h = '<p class="q">' + esc(s.q) + '</p><div class="skala">';
+    for (var i = 1; i <= 5; i++) h += '<button class="op" type="button" data-k="' + i + '">' + i + '</button>';
+    h += '</div><div class="skala-lbl"><span>Jarang</span><span>Sering banget</span></div>';
+    render(h);
+    pasangSatu(s);
+  }
+
+  function layarMulti(s) {
+    var pilih = (jawab[s.id] || []).slice();
+    render('<p class="q">' + esc(s.q) + '</p><p class="hint">' + esc(s.hint || '') + '</p><div class="ops">' + s.o.map(function (o) {
+      return '<button class="op" type="button" data-k="' + o[0] + '"><span class="cb">' + CENTANG + '</span>' + esc(o[1]) + '</button>';
+    }).join('') + '</div><button class="btn" type="button" id="lanjut">Lanjut</button>');
+    var btn = document.getElementById('lanjut');
+    function segar() {
+      isi.querySelectorAll('.op').forEach(function (b) { b.classList.toggle('on', pilih.indexOf(b.getAttribute('data-k')) > -1); });
+      btn.disabled = !pilih.length;
+    }
+    isi.querySelectorAll('.op').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-k');
+        var ada = pilih.indexOf(k);
+        if (ada > -1) pilih.splice(ada, 1);
+        else if (k === s.sendiri) pilih = [k];
+        else { pilih = pilih.filter(function (x) { return x !== s.sendiri; }); pilih.push(k); }
+        segar();
+      });
+    });
+    btn.addEventListener('click', function () { jawab[s.id] = pilih.slice(); maju(); });
+    segar();
+  }
+
+  function layarSela(s) {
+    var hp = s.cabang ? s.cabang(jawab) : [s.h, s.p];
+    var lap = s.lapis ? '<div class="lapis3"><div class="l1">Badan<span>Cara berdiri, duduk, tangan, tatapan</span></div><div class="l2">Suara<span>Tempo, jeda, suara sampai kata terakhir</span></div><div class="l3">Kalimat<span>Kata pertama, "maaf", "anu", inti dulu</span></div></div>' : '';
+    render('<div class="sela"><div class="ico">' + IKON[s.ikon] + '</div><h2>' + esc(hp[0]) + '</h2><p>' + esc(hp[1]) + '</p>' + lap + '</div><button class="btn gelap" type="button" id="lanjut">Lanjut</button>');
+    document.getElementById('lanjut').addEventListener('click', maju);
+  }
+
+  // ---------- Loading: durasi acak 10-18 detik per pengunjung ----------
+  function durasiHitung() {
+    var k = 'ccom_lp_durasi', d = 0;
+    try { d = parseInt(localStorage.getItem(k), 10) || 0; } catch (e) {}
+    if (d < 10000 || d > 18000) {
+      d = 10000 + Math.floor(Math.random() * 8001);
+      try { localStorage.setItem(k, String(d)); } catch (e) {}
+    }
+    return d;
+  }
+
+  var BARIS = [
+    'Membaca jawabanmu...',
+    'Mencari di mana wibawamu paling bocor: badan, suara, atau kalimat...',
+    'Mencocokkan latihan dengan situasimu: rapat, atasan, keluarga, lingkungan...',
+    'Menyusun Program 6 Minggu, 10 menit sehari...'
+  ];
+  var TANYA = [null, ['atasan', 'Masukin latihan menghadapi atasan?'], ['keluarga', 'Masukin latihan untuk acara keluarga dan lingkungan?'], ['suara', 'Kamu nyaman latihan pakai suara?']];
+
+  function loading() {
+    riwayat = [];
+    tombolKembali.hidden = true;
+    setProg(null);
+    render('<div class="load"><p class="eb">Sebentar</p><h2>Lagi nyusun rencana latihanmu...</h2>' + BARIS.map(function (b, i) {
+      return '<div class="row redup" id="r' + i + '"><div class="t"><span>' + esc(b) + '</span><b id="p' + i + '">0%</b></div><div class="bar"><i id="b' + i + '"></i></div><div id="tq' + i + '"></div></div>';
+    }).join('') + '<p class="penguat">Latihannya pendek, privat, dan bisa dari HP. Nggak ada yang nonton.</p></div>');
+    var perBaris = durasiHitung() / BARIS.length;
+    var i = 0;
+    function jalanBaris() {
+      if (i >= BARIS.length) return selesaiLoad();
+      var row = document.getElementById('r' + i);
+      row.classList.remove('redup');
+      var bar = document.getElementById('b' + i), pc = document.getElementById('p' + i);
+      var tanya = TANYA[i];
+      var berhentiDi = tanya ? 45 + Math.floor(Math.random() * 20) : 101;
+      var mulai = null, nilai = 0, jeda = false, offset = 0;
+      function langkah(ts) {
+        if (jeda) return;
+        if (mulai === null) mulai = ts - offset;
+        nilai = Math.min(100, ((ts - mulai) / perBaris) * 100);
+        if (nilai >= berhentiDi && tanya && !(tanya[0] in tanyaLoad)) {
+          jeda = true;
+          offset = (berhentiDi / 100) * perBaris;
+          tampilTanya(i, tanya, function () { jeda = false; mulai = null; requestAnimationFrame(langkah); });
+          return;
+        }
+        bar.style.width = nilai + '%';
+        pc.textContent = Math.floor(nilai) + '%';
+        if (nilai < 100) requestAnimationFrame(langkah);
+        else { i++; setTimeout(jalanBaris, 250); }
+      }
+      requestAnimationFrame(langkah);
+    }
+    jalanBaris();
+  }
+
+  function tampilTanya(i, tanya, lanjut) {
+    var w = document.getElementById('tq' + i);
+    w.innerHTML = '<div class="tanya"><p>' + esc(tanya[1]) + '</p><div class="dua"><button class="op" type="button" data-v="ya">Ya</button><button class="op" type="button" data-v="tidak">Tidak</button></div></div>';
+    w.querySelectorAll('.op').forEach(function (b) {
+      b.addEventListener('click', function () {
+        tanyaLoad[tanya[0]] = b.getAttribute('data-v') === 'ya';
+        w.innerHTML = '';
+        lanjut();
+      });
+    });
+  }
+
+  function selesaiLoad() {
+    var load = isi.querySelector('.load');
+    var d = document.createElement('div');
+    d.className = 'siap layar';
+    d.innerHTML = '<div class="ok">' + IKON.cek + '</div><h2>Rencana latihanmu siap.</h2><button class="btn" type="button" id="lihat">Lihat hasilku</button>';
+    load.insertBefore(d, load.querySelector('.penguat'));
+    document.getElementById('lihat').addEventListener('click', hasil);
+    d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // ---------- Aturan hasil (framework 9) ----------
+  function skor() {
+    var s = { suara: 0, kalimat: 0, badan: 0 };
+    if (+jawab.q8 >= 3) s.suara++;
+    if (+jawab.q9 >= 3) s.suara++;
+    if (jawab.q16 === 'hah' || jawab.q16 === 'eh') s.suara++;
+    if (jawab.q15 === 'kecil') s.suara++;
+    var pel = (jawab.q10 || []).filter(function (k) { return k !== 'inti'; });
+    if (pel.length >= 2) s.kalimat++;
+    if (jawab.q12 === 'angguk' || jawab.q12 === 'ulang') s.kalimat++;
+    if (jawab.q13 === 'berani') s.kalimat++;
+    if (jawab.q17 === 'meja' || jawab.q17 === 'pindah') s.badan++;
+    if (jawab.q14 === 'diam') s.badan++;
+    if (jawab.q15 === 'diamNyesel') s.badan++;
+    return s;
+  }
+  function lapisBocor(s) {
+    var urut = ['suara', 'kalimat', 'badan'], top = urut[0];
+    urut.forEach(function (l) { if (s[l] > s[top]) top = l; });
+    return top;
+  }
+  function dunia() {
+    var q5 = jawab.q5 || [], q11 = jawab.q11 || [];
+    var kantor = q11.some(function (k) { return k !== 'belum'; }) || (jawab.q12 && jawab.q12 !== 'serius') || ['nunggu', 'males', 'berani'].indexOf(jawab.q13) > -1 || q5.some(function (k) { return ['rapat', 'atasan', 'gaji'].indexOf(k) > -1; });
+    var rumah = ['diam', 'dipotong'].indexOf(jawab.q14) > -1 || (jawab.q15 && jawab.q15 !== 'tenang') || q5.some(function (k) { return ['keluarga', 'pasangan'].indexOf(k) > -1; });
+    if (kantor && !rumah) return 'kantor';
+    if (rumah && !kantor) return 'rumah';
+    return 'dua';
+  }
+  function seberapa(v) { v = +v; return v >= 4 ? 'sering' : v === 3 ? 'kadang' : 'jarang'; }
+  function kecilAwal(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+
+  var NAMA = { suara: 'Suara', kalimat: 'Kalimat', badan: 'Badan' };
+  var DIBACA = {
+    suara: 'Kalimat yang mengecil di ujung terdengar seperti pertanyaan, bukan pendapat. Orang yang suka motong menunggu momen itu.',
+    kalimat: 'Kata pertama menentukan apakah sisanya didengar. "Maaf" dan "cuma usul" bikin idemu gampang dilewati atau diambil orang.',
+    badan: 'Sebelum kamu buka mulut, bahu yang turun dan mata yang menghindar sudah ngasih tahu orang bahwa kamu bakal mengalah.'
+  };
+  var FOKUS = {
+    suara: ['Ngomong lebih pelan dari biasanya.', 'Tahan suara sampai kata terakhir.', 'Ganti "eh" dengan diam satu tarikan napas.'],
+    kalimat: ['Buang "maaf" yang nggak perlu.', 'Mulai dari intinya.', 'Bilang sekali, lalu berhenti.'],
+    badan: ['Bahu tegak tapi santai.', 'Tatap mata 3 detik waktu kalimat penting.', 'Tangan diam di tempat yang tenang.']
+  };
+  var MINGGU = ['Buang Maaf', 'Buang Anu, Tatap Mata', 'Bahu Tegak', 'Nggak Mundur Saat Dipotong', 'Minta dengan Tenang', 'Batas di Depan Orang'];
+  var FOKUS_MINGGU = { kalimat: [1, 4], suara: [2, 4], badan: [2, 3] };
+
+  function cermin(lapis, d) {
+    if (d) {
+      var neg = '';
+      var q11 = (jawab.q11 || []).filter(function (k) { return k !== 'belum'; });
+      if (q11.length) neg = 'soal kejadian di kantor, kamu jawab: ' + label('q11', q11[0]);
+      else if (['nunggu', 'males', 'berani'].indexOf(jawab.q13) > -1) neg = 'soal janji naik gaji atau jabatan, kamu jawab: ' + label('q13', jawab.q13);
+      else if (jawab.q12 && jawab.q12 !== 'serius') neg = 'habis kamu ngomong di rapat, yang sering terjadi: ' + kecilAwal(label('q12', jawab.q12));
+      else if (jawab.q15 && jawab.q15 !== 'tenang') neg = 'kalau ada yang keterlaluan, kamu jawab: ' + label('q15', jawab.q15);
+      else neg = 'kemenangan yang paling kamu pengen: ' + label('q18', jawab.q18);
+      return 'Kamu bilang cara ngomongmu udah cukup pede, dan itu modal bagus. Tapi ' + neg + '.';
+    }
+    if (lapis === 'suara') return 'Kamu bilang "eh", "anu" ' + seberapa(jawab.q8) + ' keluar waktu ngomong hal penting, dan jawaban yang pas ' + seberapa(jawab.q9) + ' baru kepikiran belakangan. Isi kepalamu sebenarnya ada. Yang kalah adalah cara suaramu keluar.';
+    if (lapis === 'kalimat') {
+      var pel = (jawab.q10 || []).filter(function (k) { return k !== 'inti'; });
+      var awal = pel.length ? 'Kamu memilih ' + pel.length + ' dari 5 kebiasaan yang bikin kalimat kalah, seperti ' + label('q10', pel[0]) + '.' : 'Kamu bilang langsung ke inti.';
+      return awal + ' Setelah kamu ngomong, yang sering terjadi: ' + kecilAwal(label('q12', jawab.q12)) + '.';
+    }
+    return 'Waktu ngomong hal penting, matamu ke ' + kecilAwal(label('q17', jawab.q17)) + ', dan di acara keluarga atau kumpul teman kamu biasanya ' + kecilAwal(label('q14', jawab.q14)) + '.';
+  }
+
+  function hasil() {
+    var s = skor();
+    var lapis = lapisBocor(s);
+    var maks = Math.max(s.suara, s.kalimat, s.badan);
+    var vD = jawab.q6 === 'pede' && maks <= 1;
+    var dn = dunia();
+    var judul = vD ? 'Kamu udah lumayan. Tapi ada kebocoran kecil di <em>' + NAMA[lapis] + '</em>.' : 'Wibawamu paling bocor di <em>' + NAMA[lapis] + '</em>.';
+    var kantorKal = ['nunggu', 'males'].indexOf(jawab.q13) > -1 ? 'janji "tahun depan" terus diulang' : 'kerjaan beres tapi idemu dilewati';
+    var sambung = dn === 'kantor' ? 'Ini yang bikin ' + kantorKal + '.'
+      : dn === 'rumah' ? 'Ini juga yang kebawa sampai rumah: di acara keluarga dan arisan, orang ngukur kamu dari cara kamu ngomong, bukan dari ototmu.'
+      : 'Yang kebawa dari meja kantor sampai ke depan orang yang kamu sayang itu kebiasaan yang sama. Kabar baiknya, latihannya juga sama.';
+    var jadwal = label('q19', jawab.q19);
+    var menit = jawab.q20 === '10' ? '' : ' Mulai dari 10 menit; hari sibuk cukup Pemanasan 2 Menit.';
+    var tambah = [];
+    if (tanyaLoad.atasan) tambah.push('Simulasi ngadepin atasan masuk rencanamu.');
+    if (tanyaLoad.keluarga) tambah.push('Latihan kalimat batas untuk acara keluarga dan lingkungan masuk rencanamu.');
+    if (tanyaLoad.suara === false) tambah.push('Belum nyaman latihan pakai suara? Ada mode tanpa suara: cukup ketik atau ketuk.');
+    else tambah.push('Latihan suaranya pendek: tempo, meter suara, dengar ulang, baca keras.');
+    var fm = FOKUS_MINGGU[lapis];
+    var h = '<div class="hasil"><p class="eb">Hasil Cek Wibawa</p><h1 class="judul">' + judul + '</h1>' +
+      '<div class="kotak"><h3>Dari jawabanmu</h3><p>' + esc(cermin(lapis, vD)) + '</p></div>' +
+      '<div class="kotak"><h3>Yang dibaca orang</h3><p>' + esc(DIBACA[lapis]) + '</p><p>' + esc(sambung) + '</p></div>' +
+      '<div class="kotak"><h3>3 fokus awalmu</h3><ol class="fokus">' + FOKUS[lapis].map(function (f, i) { return '<li><b>' + (i + 1) + '</b><span>' + esc(f) + '</span></li>'; }).join('') + '</ol></div>' +
+      '<div class="kotak gelap"><h3>Peta 6 Minggu</h3><ul class="peta">' + MINGGU.map(function (m, i) { return '<li class="' + (fm.indexOf(i + 1) > -1 ? 'fk' : '') + '"><span>Minggu ' + (i + 1) + '</span>' + esc(m) + '</li>'; }).join('') + '</ul>' +
+      '<p style="margin:10px 0 0;font-size:14.5px">Jadwal latihanmu: ' + esc(kecilAwal(jadwal)) + ', 10 menit sehari.' + esc(menit) + '</p></div>' +
+      '<div class="kotak"><h3>Sudah masuk rencanamu</h3><ul class="tambah">' + tambah.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="kotak"><h3>Sekarang vs yang kamu latih</h3><table class="tabel"><tr><th>Sekarang</th><th>Yang kamu latih</th></tr>' +
+      [['Ngomong di rapat, terus dilewati', 'Ngomong sekali, jelas, berhenti di titik'], ['Suara mengecil di ujung kalimat', 'Suara tahan sampai kata terakhir'], ['"Maaf" dan "anu" di kalimat pertama', 'Mulai langsung dari intinya'], ['Mata ke meja, bahu turun', 'Tatap mata, bahu tegak, tenang'], ['Diam waktu ada yang keterlaluan, nyesel belakangan', 'Kalimat batas yang tenang, tanpa ribut']].map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') +
+      '</table></div>' +
+      '<p class="tutup">Ini bukan bakat yang kamu nggak punya. Ini kebiasaan yang belum pernah dilatih.</p>' +
+      '<p class="jembatan">Rencana 6 minggu ini ada di dalam satu aplikasi latihan ngomong. 10 menit sehari dari HP, nggak ada yang nonton. Latihan cara berdiri, buang "eh, anu", dan simulasi ngadepin atasan, terus kamu dikasih contoh kalimat yang biasa dipakai orang yang dihargai di ruangan.</p>' +
+      '<a class="btn" href="checkout.html">Mulai latihanku →</a></div>';
+    render(h);
+  }
+
+  tampil();
+})();
+</script>
+</body>
+</html>
