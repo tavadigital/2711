@@ -821,7 +821,7 @@ footer p{font-size:13px;color:var(--muted)}
     var html = "";
     if (LIST_PRICE > state.price) {
       html += '<div class="row"><span class="lbl">Harga normal</span><span class="val"><s>' + rupiah(LIST_PRICE) + "</s></span></div>";
-      html += '<div class="row"><span class="lbl">Potongan perkenalan</span><span class="val disc">\u2212' + rupiah(LIST_PRICE - state.price) + "</span></div>";
+      html += '<div class="row"><span class="lbl">Potongan perkenalan</span><span class="val disc">−' + rupiah(LIST_PRICE - state.price) + "</span></div>";
     }
     html += '<div class="row"><span class="lbl">Harga produk</span><span class="val">' + rupiah(state.price) + "</span></div>";
     extra.forEach(function (r) {
